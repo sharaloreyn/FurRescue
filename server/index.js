@@ -39,9 +39,15 @@ function uploadBufferToCloudinary(buffer, opts = {}) {
 const app = express();
 const db = makeDbPool();
 
+const allowedOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(",").map((s) => s.trim())
+  : [];
+
+console.log("Allowed CORS origins:", allowedOrigins);
+
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN?.split(",").map((s) => s.trim()) || true,
+    origin: allowedOrigins,
     credentials: true,
   })
 );
